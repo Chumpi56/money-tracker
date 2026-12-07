@@ -1,0 +1,9 @@
+{
+  "appId": "com.chum.moneytracker",
+  "appName": "Money Tracker",
+  "webDir": "www",
+  "backgroundColor": "#241A26",
+  "android": {
+    "backgroundColor": "#241A26"
+  }
+}
