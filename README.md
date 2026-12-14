@@ -32,6 +32,12 @@ A personal finance app for Android that works fully offline. It tracks money acr
 - You can forgive the rest of a loan.
 - A "before I used this app" switch for old loans: logging one doesn't change your balance, but payments do.
 
+**Investments**
+- Log money you put into an investment; it comes out of the account you paid from.
+- Cash-outs fill a progress bar until you get your money back, then the card shows "Your investment has returned!" and the total you've earned.
+- Profit after break-even counts as income, so it feeds the tithe guide and guilt-free money.
+- Add more to an investment, close it when it's done, and log ones you made before using the app.
+
 **Planning**
 - Weekly (Monday–Sunday) or monthly budgets per category. Each budget gets a card that shows what's left and warns as you get close.
 - Guilt-free money: a set percentage (5% by default) of every income is put aside for treats.
@@ -43,7 +49,7 @@ A personal finance app for Android that works fully offline. It tracks money acr
 
 **Look and feel**
 - Light theme ("Country Garden") and dark theme ("Gothic Noir"). It follows the phone's setting, or you can switch manually.
-- Swipe sideways to move between pages: Home, Records, Budgets, Goals, Insights.
+- Swipe sideways to move between pages: Home, Records, Investments, Budgets, Goals, Insights.
 - A floating + button: tap to add an entry, hold for a transfer, drag it to either side of the screen.
 - Fonts are bundled, so the app looks the same offline.
 
@@ -61,7 +67,7 @@ A personal finance app for Android that works fully offline. It tracks money acr
 | Charts | Hand-drawn on `<canvas>`, no chart library |
 | Build | GitHub Actions builds the APK with Gradle; no Android Studio needed |
 
-The app is a web page running inside a native Android shell. All the logic runs in JavaScript: the balance math, transfers and fees, loan grouping, budgets and the data migrations.
+The app is a web page running inside a native Android shell. All the logic runs in JavaScript: the balance math, transfers and fees, loan grouping, investment payback and profit, budgets and the data migrations.
 
 ## Running it
 
