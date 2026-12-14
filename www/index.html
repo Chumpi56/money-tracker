@@ -282,7 +282,7 @@ svg{flex:0 0 auto;}
 .sh-head{display:flex;justify-content:space-between;align-items:center;gap:10px;}
 .sh-head h2{font-family:var(--display);font-size:24px;font-weight:800;letter-spacing:-.02em;min-width:0;overflow-wrap:anywhere;}
 .closebtn{width:44px;height:44px;border-radius:14px;border:none;background:var(--soft-2);display:grid;place-items:center;flex:0 0 auto;}
-.types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--soft);border-radius:14px;padding:4px;}
+.types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:var(--soft);border-radius:14px;padding:4px;}
 .types button{border:none;background:none;border-radius:10px;padding:9px 0;font-size:13px;font-weight:700;color:var(--muted);transition:background-color .2s,color .2s;}
 .types button.on{background:var(--sel-bg);color:var(--sel-fg);font-weight:800;}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;}
@@ -373,6 +373,14 @@ svg{flex:0 0 auto;}
 .bcard .bv small{display:block;font-family:var(--body);font-size:12px;font-weight:700;color:var(--muted);letter-spacing:0;margin-top:4px;}
 .bcard .btrack{height:8px;border-radius:9px;background:var(--bg);overflow:hidden;}
 .bcard .bfill{height:100%;border-radius:9px;transition:width .5s cubic-bezier(.2,.9,.3,1);}
+.icard{gap:12px;}
+.ihit{display:flex;flex-direction:column;gap:10px;width:100%;text-align:left;border:none;background:none;padding:0;color:inherit;}
+.ifoot{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.ifoot .st{font-size:13px;font-weight:700;color:var(--muted);}
+.ret{font-family:var(--display);font-size:19px;font-weight:800;letter-spacing:-.01em;color:var(--in);line-height:1.2;text-wrap:balance;}
+@keyframes pulse{0%{box-shadow:0 0 0 0 var(--in);}100%{box-shadow:0 0 0 14px transparent;}}
+.bcard.done{outline:1.5px solid var(--in);outline-offset:-1.5px;}
+.bcard.done.just{animation:pulse 1s ease-out 2;}
 .bcard .brow{display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:600;color:var(--muted);}
 .delbtn{width:42px;height:42px;border-radius:12px;border:1.5px solid var(--field-line);background:transparent;color:var(--danger);display:grid;place-items:center;flex:0 0 auto;}
 .pct{display:flex;align-items:center;gap:8px;}
@@ -394,6 +402,7 @@ svg{flex:0 0 auto;}
     <nav class="dots" id="dots" aria-label="Pages">
       <button type="button" class="dot" data-view="home" aria-label="Home"><i></i></button>
       <button type="button" class="dot" data-view="records" aria-label="Records"><i></i></button>
+      <button type="button" class="dot" data-view="invest" aria-label="Investments"><i></i></button>
       <button type="button" class="dot" data-view="budgets" aria-label="Budgets"><i></i></button>
       <button type="button" class="dot" data-view="goals" aria-label="Goals"><i></i></button>
       <button type="button" class="dot" data-view="insights" aria-label="Insights"><i></i></button>
@@ -459,6 +468,7 @@ svg{flex:0 0 auto;}
       <button type="button" class="chip" data-v="transfer">Transfers</button>
       <button type="button" class="chip" data-v="lent">Owed to you</button>
       <button type="button" class="chip" data-v="owe">You owe</button>
+      <button type="button" class="chip" data-v="inv">Investments</button>
       <button type="button" class="chip" data-v="tithe">Tithes</button>
     </div>
     <div class="seg" id="recPeriods">
@@ -468,6 +478,14 @@ svg{flex:0 0 auto;}
     <div class="sumline" id="recSummary"></div>
     <div id="recGuide"></div>
     <div class="list" id="recList"></div>
+  </main>
+
+  <!-- ═════════ INVESTMENTS ═════════ -->
+  <main class="view" id="view-invest" hidden>
+    <div class="sumline" id="invSummary"></div>
+    <button type="button" class="btn primary wide" id="invNew">New investment</button>
+    <div class="bcards" id="invCards"></div>
+    <div id="invClosed"></div>
   </main>
 
   <!-- ═════════ BUDGETS ═════════ -->
@@ -514,7 +532,7 @@ svg{flex:0 0 auto;}
     <div class="sh-head"><h2 id="entryTitle">New expense</h2>
       <button type="button" class="closebtn" data-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <div class="types" id="typeSeg" role="tablist" aria-label="Entry type">
-      <button type="button" data-t="expense">Expense</button><button type="button" data-t="income">Income</button><button type="button" data-t="transfer">Transfer</button>
+      <button type="button" data-t="expense">Expense</button><button type="button" data-t="income">Income</button><button type="button" data-t="transfer">Transfer</button><button type="button" data-t="invest">Invest</button>
       <button type="button" data-t="receivable">Lend</button><button type="button" data-t="payable">Borrow</button><button type="button" data-t="tithe">Tithe</button>
     </div>
     <form id="entryForm" autocomplete="off" novalidate class="stack" style="gap:16px">
@@ -536,7 +554,7 @@ svg{flex:0 0 auto;}
 
       <div class="grid2 wide">
         <div class="fld"><label for="f_amount" id="lbl_amount">Amount</label>
-          <input type="number" id="f_amount" class="big" placeholder="₱0" step="0.01" min="0" inputmode="decimal"><span class="msg" id="m_amount"></span></div>
+          <input type="number" id="f_amount" class="big" placeholder="₱0" step="0.01" min="0" inputmode="decimal"><span class="help" id="amtHelp"></span><span class="msg" id="m_amount"></span></div>
         <div class="fld" id="g_fee"><label for="f_fee">Fee (required)</label>
           <input type="number" id="f_fee" class="mid" placeholder="₱" step="0.01" min="0" inputmode="decimal"><span class="msg" id="m_fee"></span></div>
         <div class="fld" id="g_account"><label for="f_account" id="lbl_account">Paid from</label>
@@ -573,6 +591,21 @@ svg{flex:0 0 auto;}
     <button type="button" class="btn primary wide" id="payBtn">Record payment</button>
     <div class="acts2"><button type="button" class="btn ghost sm" id="moreBtn">Lend more</button><span class="grow"></span><button type="button" class="btn danger sm" id="forgiveBtn">Forgive the rest</button></div>
     <section><div class="sec-head"><h2>History</h2></div><div class="list" id="personList"></div></section>
+  </section>
+</div>
+
+<!-- Investment page -->
+<div class="overlay" id="invSheet" hidden>
+  <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="invName">
+    <div class="grab" aria-hidden="true"></div>
+    <div class="sh-head"><h2 id="invName">Investment</h2>
+      <button type="button" class="closebtn" data-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="phero"><span class="k" id="invK">Returned so far</span><span class="v" id="invV">₱0</span></div>
+    <div class="bcard" id="invBar" style="padding:0;background:none"></div>
+    <div class="strip" id="invStrip"></div>
+    <button type="button" class="btn primary wide" id="invCash">Cash out</button>
+    <div class="acts2"><button type="button" class="btn ghost sm" id="invMore">Add more</button><span class="grow"></span><button type="button" class="btn danger sm" id="invClose">Close investment</button></div>
+    <section><div class="sec-head"><h2>History</h2></div><div class="list" id="invList"></div></section>
   </section>
 </div>
 
@@ -683,6 +716,7 @@ const P={
   church:'<path d="M12 2v4M10 4h4"/><path d="M6 21V11l6-5 6 5v10"/><path d="M10 21v-5h4v5"/>',
   spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>',
   xfer:'<path d="M4 8h14l-4-4"/><path d="M20 16H6l4 4"/>',
+  seed:'<path d="M12 21v-8"/><path d="M12 13c0-4 3-7 8-7 0 5-3 8-8 7z"/><path d="M12 15c0-3-2.5-5-7-5 0 4 2.5 6 7 5z"/>',
   people:'<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2 .8 3 3 3 6"/>',
   tag:'<path d="M3 12V4h8l10 10-8 8L3 12z"/><path d="M7.5 7.5h.01"/>',
   in:'<path d="M12 19V5"/><path d="m6 13 6 6 6-6"/>',
@@ -713,6 +747,8 @@ const TYPES={
   payable:   {noun:'utang', title:'Borrow money', nameLbl:'Who lent it to you', namePh:'e.g. Ate Liza', acctLbl:'Received in', dateLbl:'Date borrowed', descPh:'What it was for', save:'Log utang'},
   tithe:     {noun:'tithe or offering', title:'Tithe or offering', nameLbl:'Church or service (optional)', namePh:'e.g. Sunday service', acctLbl:'Given from', dateLbl:'Date given', descPh:'e.g. Thanksgiving', save:'Log giving'},
   repay:     {noun:'payment', dateLbl:'Date paid', descPh:'Optional'},
+  invest:    {noun:'investment', title:'New investment', nameLbl:'Investment name', namePh:'e.g. Daily cash-out app', acctLbl:'Paid from', dateLbl:'Date invested', descPh:'Optional', save:'Log investment'},
+  cashout:   {noun:'cash-out', dateLbl:'Date', descPh:'Optional'},
 };
 
 /* ── storage ── */
@@ -772,7 +808,7 @@ let goals=Array.isArray(load(LS.goals,[]))?load(LS.goals,[]):[];
 let state={view:'home',recType:'all',recCat:null,recPeriod:'month',insPeriod:'month',txns:loadTxns(),balances:loadBalances()};
 try{ const ui=load(LS.ui,{}); ['recPeriod','insPeriod'].forEach(k=>{ if(ui[k]) state[k]=ui[k]; }); }catch(e){}
 
-function save(){
+function save(){ _inv=null;
   const ok=put(LS.txn,state.txns)&&put(LS.bals,state.balances)&&put(LS.settings,settings)&&put(LS.cats,customCats)&&put(LS.budgets,budgets)&&put(LS.goals,goals);
   if(!ok) toast("Couldn't save on this device");
 }
@@ -804,6 +840,8 @@ function effects(t){
     case 'receivable': if(!t.old&&!t.repaid) add(t.account,-a); break;   // money left your account
     case 'payable': if(!t.old) add(t.account,a); break;                   // borrowed money came in
     case 'repay': add(t.account,t.dir==='out'?-a:a); break;
+    case 'invest': if(!t.old) add(t.account,-a); break;                   // money put into the investment
+    case 'cashout': add(t.account,a); break;                              // money taken out lands in an account
     // forgive: no money moves
   }
   return e;
@@ -813,11 +851,35 @@ function applyEffects(t,sign){ const e=effects(t); for(const k in e) applyDelta(
 function currentBalance(){ const v=ACCOUNTS.map(a=>state.balances[a.id]).filter(x=>typeof x==='number'); return v.length?r2(v.reduce((s,x)=>s+x,0)):null; }
 const spentOf=t=>t.type==='expense'?Number(t.amount):t.type==='transfer'?(Number(t.fee)||0):0;
 const givenOf=t=>t.type==='tithe'?Number(t.amount):0;
-const incomeOf=t=>t.type==='income'?Number(t.amount):0;
+/* investments: grouped by name. Cash-outs pay back what was put in first (fills the bar);
+   anything past that is profit, which counts as income. Computed fresh from the entries. */
+var _inv=null;   // var: save() runs during startup before this line
+function invData(){
+  if(_inv) return _inv;
+  const groups={}, split={};
+  state.txns.filter(t=>t.type==='invest'||t.type==='cashout'||t.type==='invclose')
+    .sort((a,b)=>a.date.localeCompare(b.date)||String(a.created_at).localeCompare(String(b.created_at)))
+    .forEach(t=>{ const k=normName(t.name);
+      const g=groups[k]||(groups[k]={key:k,name:t.name.trim(),invested:0,returned:0,profit:0,cashed:0,items:[],closed:false,first:t.date,last:t.date,brokeEven:null});
+      g.items.push(t); g.last=t.date; const a=Number(t.amount)||0;
+      if(t.type==='invest'){ g.invested+=a; g.closed=false; g.name=t.name.trim(); }
+      else if(t.type==='cashout'){ const cap=Math.max(0,Math.min(a,r2(g.invested-g.returned))), pr=r2(a-cap);
+        g.returned=r2(g.returned+cap); g.profit=r2(g.profit+pr); g.cashed=r2(g.cashed+a); split[t.id]={cap,pr};
+        if(g.brokeEven===null&&g.invested>0&&g.returned>=g.invested) g.brokeEven=t.date; }
+      else g.closed=true; });
+  Object.values(groups).forEach(g=>{ g.invested=r2(g.invested); g.left=r2(Math.max(0,g.invested-g.returned)); g.done=g.invested>0&&g.left<=0; });
+  _inv={groups:Object.values(groups).sort((a,b)=>b.last.localeCompare(a.last)),split};
+  return _inv;
+}
+const invOf=key=>invData().groups.find(g=>g.key===key)||null;
+const profitOf=t=>t.type==='cashout'?((invData().split[t.id]||{}).pr||0):0;
+const incomeOf=t=>t.type==='income'?Number(t.amount):t.type==='cashout'?profitOf(t):0;
 
 /* guilt-free money: each income sets aside fun_amt; expenses marked fun use it */
 function funStats(){ let earned=0,used=0;
-  state.txns.forEach(t=>{ if(t.type==='income') earned+=Number(t.fun_amt)||0; else if(t.type==='expense'&&t.fun) used+=Number(t.amount); });
+  state.txns.forEach(t=>{ if(t.type==='income') earned+=Number(t.fun_amt)||0;
+    else if(t.type==='cashout') earned+=profitOf(t)*(t.fun_pct??settings.funPct)/100;
+    else if(t.type==='expense'&&t.fun) used+=Number(t.amount); });
   return {earned:r2(earned),used:r2(used),left:r2(earned-used)}; }
 
 /* people */
@@ -888,8 +950,8 @@ function toggleTheme(){
 }
 if(mq&&mq.addEventListener) mq.addEventListener('change',()=>{ paintThemeChrome(); if(state.view==='insights') renderInsights(); });
 
-const VIEW_ORDER=['home','records','budgets','goals','insights'];
-const VIEW_TITLE={home:'Your money',records:'Records',budgets:'Budgets',goals:'Goals',insights:'Insights'};
+const VIEW_ORDER=['home','records','invest','budgets','goals','insights'];
+const VIEW_TITLE={home:'Your money',records:'Records',invest:'Investments',budgets:'Budgets',goals:'Goals',insights:'Insights'};
 function moveDots(pos){ $('dotInd').style.transform=`translateX(${pos*36+3}px)`; }
 function showView(v){
   const from=state.view; state.view=v; const dir=VIEW_ORDER.indexOf(v)>VIEW_ORDER.indexOf(from)?'enter-r':'enter-l';
@@ -899,9 +961,10 @@ function showView(v){
   document.querySelectorAll('.dot').forEach(b=>{ const on=b.dataset.view===v; if(on) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
   moveDots(VIEW_ORDER.indexOf(v)); window.scrollTo(0,0); render();
 }
-function render(){
-  ({home:renderHome,records:renderRecords,budgets:renderBudgets,goals:renderGoals,insights:renderInsights})[state.view]();
+function render(){ _inv=null;
+  ({home:renderHome,records:renderRecords,invest:renderInvest,budgets:renderBudgets,goals:renderGoals,insights:renderInsights})[state.view]();
   if(!$('personSheet').hidden&&openPersonRef) renderPerson();
+  if(!$('invSheet').hidden&&openInvKey) renderInv();
 }
 
 /* ============================================================
@@ -956,6 +1019,80 @@ function renderHome(){
 
   const recent=state.txns.slice().sort(sortNewest).slice(0,5);
   $('recentList').innerHTML=recent.length?recent.map(rowHTML).join(''):`<div class="empty">Nothing logged yet. Tap + to add your first entry.</div>`;
+}
+
+/* investments page */
+function invRow(g){
+  return `<button type="button" class="row${g.closed?' dim':''}" data-inv="${esc(g.key)}">
+    <span class="tile t-give">${svg('seed')}</span>
+    <span class="mid"><span class="nm">${esc(g.name)}</span><span class="meta">${g.done?`Paid back, ${pesoC(g.profit)} profit`:`${pesoC(g.returned)} back of ${pesoC(g.invested)}`}</span></span>
+    <span class="amt ${g.done?'c-in':''}">${g.done?'+'+pesoC(g.profit):pesoC(g.left)+'<small>to go</small>'}</span></button>`;
+}
+let justReturned=null;
+function invCard(g){
+  const pct=g.invested>0?Math.min(100,g.returned/g.invested*100):0;
+  const head=g.done
+    ?`<div class="bh"><div style="min-width:0"><div class="bn">${esc(g.name)}</div><div class="ret">Your ${pesoC(g.invested)} investment has returned!</div></div>
+       <div class="bv c-in">${pesoC(g.profit)}<small>total earned</small></div></div>
+       <div class="brow"><span>${pesoC(g.cashed)} cashed out in total</span><span>${g.brokeEven?'Paid back '+shortDate(g.brokeEven):''}</span></div>`
+    :`<div class="bh"><div style="min-width:0"><div class="bn">${esc(g.name)}</div><div class="bp">Since ${shortDate(g.first)}</div></div>
+       <div class="bv">${pesoC(g.returned)}<small>returned of ${pesoC(g.invested)}</small></div></div>
+       <div class="btrack"><div class="bfill" style="width:${pct}%;background:var(--in)"></div></div>
+       <div class="brow"><span>${Math.floor(pct)}% back</span><span>${pesoC(g.left)} to go</span></div>`;
+  return `<div class="bcard icard${g.done?' done':''}${justReturned===g.key?' just':''}">
+    <button type="button" class="ihit" data-inv="${esc(g.key)}" aria-label="Open ${esc(g.name)}">${head}</button>
+    <div class="ifoot"><span class="st">${(n=>n===0?'No cash-outs yet':n===1?'1 cash-out':n+' cash-outs')(g.items.filter(t=>t.type==='cashout').length)}</span>
+      <button type="button" class="btn primary sm" data-cash="${esc(g.key)}">Cash out</button></div></div>`;
+}
+function renderInvest(){
+  const G=invData().groups, open=G.filter(g=>!g.closed), closed=G.filter(g=>g.closed);
+  const inv=open.reduce((s,g)=>s+g.invested,0), back=open.reduce((s,g)=>s+g.returned,0), prof=G.reduce((s,g)=>s+g.profit,0);
+  $('invSummary').innerHTML=G.length?`<span>Invested <b>${pesoC(inv)}</b></span><span>Returned <b>${pesoC(back)}</b></span><span>Profit <b class="c-in">${pesoC(prof)}</b></span>`:'';
+  $('invCards').innerHTML=open.length?open.map(invCard).join('')
+    :`<div class="empty">${G.length?'No active investments.':'Log money you put into an investment, then cash out as it pays you back. The bar fills until you get your money back; after that it counts your profit.'}</div>`;
+  $('invClosed').innerHTML=closed.length?`<div class="sec-head"><h2>Closed</h2></div><div class="list">${closed.map(invRow).join('')}</div>`:'';
+  justReturned=null;
+}
+let openInvKey=null;
+function openInv(key){ openInvKey=key; renderInv(); openOverlay('invSheet'); }
+function renderInv(){
+  const g=invOf(openInvKey); if(!g){ closeOverlay('invSheet'); openInvKey=null; return; }
+  const pct=g.invested>0?Math.min(100,g.returned/g.invested*100):0;
+  $('invName').textContent=g.name;
+  $('invK').textContent=g.done?`Your ${pesoC(g.invested)} investment has returned!`:'Returned so far';
+  $('invK').className='k'+(g.done?' c-in':'');
+  $('invV').textContent=g.done?`${pesoC(g.profit)} earned`:`${pesoC(g.returned)} of ${pesoC(g.invested)}`;
+  $('invV').className='v'+(g.done?' c-in':'')+(g.done?'':' done');
+  $('invBar').hidden=g.done;
+  $('invBar').innerHTML=`<div class="btrack" style="background:var(--soft)"><div class="bfill" style="width:${pct}%;background:var(--in)"></div></div><div class="brow" style="margin-top:6px"><span>${Math.floor(pct)}% back</span><span>${pesoC(g.left)} to go</span></div>`;
+  $('invStrip').innerHTML=`<div><span class="k">Invested</span><span class="v">${pesoC(g.invested)}</span></div>
+    <div><span class="k">Cashed out</span><span class="v c-in">${pesoC(g.cashed)}</span></div>
+    <div><span class="k">Profit</span><span class="v ${g.profit>0?'c-in':'c-muted'}">${pesoC(g.profit)}</span></div>`;
+  $('invCash').hidden=g.closed;
+  $('invClose').textContent=g.closed?'Reopen':'Close investment';
+  $('invClose').className='btn sm '+(g.closed?'ghost':'danger');
+  $('invList').innerHTML=g.items.slice().sort(sortNewest).map(rowHTML).join('');
+}
+function openCashout(key){
+  const g=invOf(key); if(!g) return;
+  entry={mode:'add',type:'cashout',id:null,dir:null,person:null,inv:g};
+  resetForm(); fillCats('cashout',null);
+  const last=g.items.filter(t=>t.type==='cashout').sort(sortNewest)[0]||g.items.filter(t=>t.type==='invest'&&!t.old).sort(sortNewest)[0];
+  $('f_account').value=last?last.account:'cash';
+  applyEntryType(); openOverlay('entrySheet'); setTimeout(()=>$('f_amount').focus(),80);
+}
+function cashRoom(){   // capital still to be paid back, counting the cash-out being edited
+  const g=entry.inv; if(!g) return 0; let room=g.left;
+  if(entry.mode==='edit'){ const sp=invData().split[entry.id]; if(sp) room+=sp.cap; }
+  return r2(room);
+}
+function updateAmtHelp(){
+  const h=$('amtHelp');
+  if(entry.type!=='cashout'){ h.textContent=''; return; }
+  const a=parseFloat($('f_amount').value)||0, room=cashRoom();
+  if(!a){ h.textContent=room>0?`${pesoC(room)} left until you get your money back.`:'Your money is back. Everything from here is profit.'; return; }
+  const cap=Math.min(a,room), pr=r2(a-cap);
+  h.textContent=pr<=0?`All of it pays back your investment. ${pesoC(room-cap)} to go.`:cap>0?`${pesoC(cap)} finishes paying it back, ${pesoC(pr)} is profit.`:`All ${pesoC(pr)} is profit.`;
 }
 
 /* budgets */
@@ -1025,6 +1162,9 @@ function txLabel(t){
     case 'payable': return `Borrowed from ${t.name}`;
     case 'repay': return t.dir==='in'?`${t.name} paid you`:`You paid ${t.name}`;
     case 'forgive': return t.dir==='in'?`Forgave ${t.name}`:`${t.name} cancelled the rest`;
+    case 'invest': return `Invested in ${t.name}`;
+    case 'cashout': return `Cashed out from ${t.name}`;
+    case 'invclose': return `Closed ${t.name}`;
   }
   return t.name||'(untitled)';
 }
@@ -1040,6 +1180,10 @@ function rowHTML(t){
     case 'payable': ic='in'; tile='t-owed'; meta=t.old?'Before the app':`Into ${a.name}`; amt=pesoC(t.amount); break;
     case 'repay': ic='check'; tile=t.dir==='in'?'t-in':'t-out'; meta=t.dir==='in'?`Into ${a.name}`:`From ${a.name}`; amt=(t.dir==='in'?'+':'−')+pesoC(t.amount); ac=t.dir==='in'?'c-in':'c-out'; break;
     case 'forgive': ic='heart'; tile='t-x'; meta='No money moved'; amt=pesoC(t.amount); ac='c-muted'; break;
+    case 'invest': ic='seed'; tile='t-give'; meta=t.old?'Before the app':`From ${a.name}`; amt=pesoC(t.amount); ac='c-give'; break;
+    case 'cashout': { const sp=invData().split[t.id]||{cap:t.amount,pr:0}; ic='coins'; tile='t-in';
+      meta=`Into ${a.name}, `+(sp.pr>0&&sp.cap>0?`${pesoC(sp.cap)} back + ${pesoC(sp.pr)} profit`:sp.pr>0?'profit':'paying back'); amt='+'+pesoC(t.amount); ac='c-in'; break; }
+    case 'invclose': ic='flag'; tile='t-x'; meta='Tap to reopen'; amt=''; break;
   }
   return `<button type="button" class="row" data-id="${t.id}">
     <span class="tile ${tile}">${svg(ic)}</span>
@@ -1058,7 +1202,7 @@ function personRow(p,dir){
    RECORDS
    ============================================================ */
 function renderRecords(){
-  const type=state.recType, p=state.recPeriod, isPeople=type==='lent'||type==='owe';
+  const type=state.recType, p=state.recPeriod, isPeople=type==='lent'||type==='owe'||type==='inv';
   document.querySelectorAll('#recTypes .chip').forEach(b=>b.classList.toggle('on',b.dataset.v===type));
   document.querySelectorAll('#recPeriods button').forEach(b=>b.classList.toggle('on',b.dataset.v===p));
   $('recPeriods').hidden=isPeople; $('chipSpent').hidden=type!=='spent';
@@ -1070,6 +1214,13 @@ function renderRecords(){
   $('recGuide').innerHTML=type==='tithe'?guideHTML():bl?budgetCard(bl,true):'';
   const el=$('recSummary'), box=$('recList');
 
+  if(type==='inv'){
+    const G=invData().groups, open=G.filter(g=>!g.closed), closed=G.filter(g=>g.closed);
+    el.innerHTML=`<span>Invested <b>${pesoC(open.reduce((s,g)=>s+g.invested,0))}</b></span><span>Profit so far <b>${pesoC(G.reduce((s,g)=>s+g.profit,0))}</b></span>`;
+    if(!G.length){ box.innerHTML='<div class="empty">No investments yet. Tap + then Invest to log one.</div>'; return; }
+    box.innerHTML=(open.length?`<div class="day"><span>Active</span></div>`+open.map(invRow).join(''):'')+(closed.length?`<div class="day"><span>Closed</span></div>`+closed.map(invRow).join(''):'');
+    return;
+  }
   if(isPeople){
     const dir=type==='lent'?'in':'out', list=people(dir), open=list.filter(x=>x.left>0), done=list.filter(x=>x.left<=0);
     const total=open.reduce((s,x)=>s+x.left,0);
@@ -1080,7 +1231,7 @@ function renderRecords(){
     return;
   }
 
-  let rows=state.txns.filter(t=>type==='all'||t.type===type||(type==='spent'&&spentOf(t)>0)).filter(t=>inPeriod(t.date,p))
+  let rows=state.txns.filter(t=>type==='all'||t.type===type||(type==='spent'&&spentOf(t)>0)||(type==='income'&&t.type==='cashout'&&profitOf(t)>0)).filter(t=>inPeriod(t.date,p))
     .filter(t=>!rc||(t.type==='expense'&&Number(t.category_id)===rc.id)).sort(sortNewest);
   const sum=f=>rows.reduce((s,t)=>s+f(t),0), L=PERIOD_LABEL[p];
   if(type==='all') el.innerHTML=`<span>${L}</span><span>Spent <b>${pesoC(sum(spentOf))}</b></span><span>Income <b>${pesoC(sum(incomeOf))}</b></span><span>Given <b>${pesoC(sum(givenOf))}</b></span>`;
@@ -1106,7 +1257,7 @@ function renderRecords(){
 function guideHTML(){
   const ym=todayStr().slice(0,7); let inc=0,tithe=0,offer=0;
   state.txns.forEach(t=>{ if(t.date.slice(0,7)!==ym) return;
-    if(t.type==='income') inc+=Number(t.amount);
+    if(t.type==='income'||t.type==='cashout') inc+=incomeOf(t);
     else if(t.type==='tithe'){ if(Number(t.category_id)===TITHE_ID) tithe+=Number(t.amount); else offer+=Number(t.amount); } });
   const target=r2(inc*0.1), pct=target>0?Math.min(100,tithe/target*100):(tithe>0?100:0);
   const h=inc===0?'No income logged this month':tithe>=target?'Tithe given in full':`${pesoC(target-tithe)} left to reach 10%`;
@@ -1214,37 +1365,44 @@ function fillPeople(type){
   $('peopleList').innerHTML=people(dir).map(p=>`<option value="${esc(p.name)}"></option>`).join('');
 }
 function updateNameHelp(){
-  const t=entry.type; if(t!=='receivable'&&t!=='payable'){ $('nameHelp').textContent=''; return; }
+  const t=entry.type;
+  if(t==='invest'){ const g=entry.mode==='add'?invOf(normName($('f_name').value)):null;
+    $('nameHelp').textContent=g?`Adds to ${g.name}. ${g.done?'It already paid you back; the bar starts again.':`${pesoC(g.returned)} returned of ${pesoC(g.invested)} so far.`}`:''; return; }
+  if(t!=='receivable'&&t!=='payable'){ $('nameHelp').textContent=''; return; }
   const dir=t==='receivable'?'in':'out', k=normName($('f_name').value);
   const p=k?personOf(dir,k):null;
   if(!p||entry.mode==='edit'){ $('nameHelp').textContent=''; return; }
   $('nameHelp').textContent=p.left>0?`Adds to ${p.name}’s total. ${dir==='in'?'They still owe you':'You still owe them'} ${pesoC(p.left)}.`:`Adds to ${p.name}’s history.`;
 }
 function applyEntryType(){
-  const type=entry.type, M=TYPES[type], isX=type==='transfer', isLoan=type==='receivable'||type==='payable', isPay=type==='repay';
+  const type=entry.type, M=TYPES[type], isX=type==='transfer', isInv=type==='invest', isCash=type==='cashout', isLoan=type==='receivable'||type==='payable', isPay=type==='repay'||isCash;
   document.querySelectorAll('#typeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.t===type));
   $('typeSeg').hidden=entry.mode==='edit'||isPay;
-  if(isPay){ const nm=entry.person?entry.person.name:'';
+  if(isCash) $('entryTitle').textContent=entry.mode==='edit'?'Edit cash-out':`Cash out from ${entry.inv?entry.inv.name:''}`;
+  else if(isPay){ const nm=entry.person?entry.person.name:'';
     $('entryTitle').textContent=entry.mode==='edit'?'Edit payment':(entry.dir==='in'?`Payment from ${nm}`:`Pay ${nm}`); }
   else $('entryTitle').textContent=entry.mode==='edit'?'Edit '+M.noun:M.title;
   $('g_category').hidden=!catsFor(type).length;
   $('lbl_category').textContent=type==='tithe'?'Type':'Category';
   $('g_name').hidden=isX||isPay;
-  if(!isX&&!isPay){ $('lbl_name').textContent=M.nameLbl; $('f_name').placeholder=M.namePh; $('f_name').setAttribute('list',isLoan?'peopleList':''); }
+  if(!isX&&!isPay){ $('lbl_name').textContent=M.nameLbl; $('f_name').placeholder=M.namePh; $('f_name').setAttribute('list',isLoan||isInv?'peopleList':''); }
   if(isLoan) fillPeople(type);
+  if(isInv) $('peopleList').innerHTML=invData().groups.map(g=>`<option value="${esc(g.name)}"></option>`).join('');
   $('g_pick').hidden=!isX; $('g_fee').hidden=!isX; $('feeChips').hidden=!isX; $('xferPreview').hidden=!isX;
-  $('g_old').hidden=!isLoan; $('g_fun').hidden=type!=='expense';
+  $('g_old').hidden=!(isLoan||isInv); $('g_fun').hidden=type!=='expense';
+  if(isInv){ $('oldTitle').textContent='Invested before I used this app'; $('oldSub').textContent='Won’t come out of your balance now. Cash-outs still go in.'; }
   if(isLoan){ $('oldTitle').textContent=type==='receivable'?'Lent before I used this app':'Borrowed before I used this app';
     $('oldSub').textContent=type==='receivable'?'Won’t come out of your balance now. Payments still go in.':'Won’t be added to your balance now. Paying it back still comes out.'; }
-  const hideAcct=isX||(isLoan&&$('f_old').checked);
+  const hideAcct=isX||((isLoan||isInv)&&$('f_old').checked);
   $('g_account').hidden=hideAcct;
-  $('lbl_account').textContent=isPay?(entry.dir==='in'?'Received in':'Paid from'):(M.acctLbl||'Account');
+  $('lbl_account').textContent=isCash?'Received in':isPay?(entry.dir==='in'?'Received in':'Paid from'):(M.acctLbl||'Account');
   $('lbl_amount').textContent=isX?'Amount moved':'Amount';
   $('lbl_date').textContent=M.dateLbl; $('f_desc').placeholder=M.descPh||'Optional';
-  $('fullChips').hidden=!isPay;
-  if(isPay) renderFullChips();
+  $('fullChips').hidden=!(isPay&&!isCash);
+  if(isPay&&!isCash) renderFullChips();
+  updateAmtHelp();
   if(type==='expense') updateFunAvail();
-  $('saveBtn').textContent=entry.mode==='edit'?'Save changes':isPay?'Record payment':M.save;
+  $('saveBtn').textContent=entry.mode==='edit'?'Save changes':isCash?'Cash out':isPay?'Record payment':M.save;
   updateNameHelp();
   if(isX) updatePreview();
 }
@@ -1264,7 +1422,7 @@ function updateFunAvail(){
 }
 function resetForm(){ $('entryForm').reset(); $('f_date').value=todayStr(); clearMsgs(); $('delBtn').hidden=true; $('f_from').value='maribank'; $('f_to').value='cash'; }
 function openAdd(type,opts={}){
-  entry={mode:'add',type:type||lastAddType,id:null,dir:null,person:null};
+  entry={mode:'add',type:type||lastAddType,id:null,dir:null,person:null,inv:null};
   resetForm();
   fillCats(entry.type,entry.type==='tithe'?TITHE_ID:null);
   if(opts.fun) $('f_fun').checked=true;
@@ -1283,9 +1441,10 @@ function openPayment(dir,key){
 function openEdit(id){
   const t=state.txns.find(x=>x.id===id); if(!t) return;
   if(t.type==='forgive'){ undoForgive(t); return; }
-  entry={mode:'edit',type:t.type,id:t.id,dir:t.dir||null,person:t.type==='repay'?personOf(t.dir,normName(t.name)):null};
+  if(t.type==='invclose'){ reopenInv(t); return; }
+  entry={mode:'edit',type:t.type,id:t.id,dir:t.dir||null,person:t.type==='repay'?personOf(t.dir,normName(t.name)):null,inv:t.type==='cashout'?invOf(normName(t.name)):null};
   resetForm(); fillCats(t.type,t.category_id);
-  $('f_name').value=(t.type==='transfer'||t.type==='repay')?'':(t.name||''); $('f_amount').value=t.amount; $('f_date').value=t.date; $('f_desc').value=t.description||'';
+  $('f_name').value=(t.type==='transfer'||t.type==='repay'||t.type==='cashout')?'':(t.name||''); $('f_amount').value=t.amount; $('f_date').value=t.date; $('f_desc').value=t.description||'';
   if(t.type==='transfer'){ $('f_from').value=t.account; $('f_to').value=t.to_account; $('f_fee').value=t.fee??0; } else $('f_account').value=t.account;
   $('f_old').checked=!!t.old; $('f_fun').checked=!!t.fun;
   $('delBtn').hidden=false;
@@ -1298,6 +1457,7 @@ $('typeSeg').addEventListener('click',e=>{ const b=e.target.closest('button[data
 $('f_category').addEventListener('change',()=>{ const n=$('f_category').value==='__new'; $('g_newcat').hidden=!n; if(n) $('f_newcat').focus(); });
 $('f_old').addEventListener('change',applyEntryType);
 $('f_name').addEventListener('input',updateNameHelp);
+$('f_amount').addEventListener('input',updateAmtHelp);
 $('fullChips').addEventListener('click',e=>{ const b=e.target.closest('[data-amt]'); if(!b) return; $('f_amount').value=b.dataset.amt; setMsg('m_amount',''); });
 
 function updatePreview(){
@@ -1328,8 +1488,8 @@ $('entryForm').addEventListener('submit',e=>{
   e.preventDefault(); clearMsgs();
   const type=entry.type, name=$('f_name').value.trim().replace(/\s+/g,' '), amt=parseFloat($('f_amount').value);
   let ok=true;
-  const needsName=type==='expense'||type==='income'||type==='receivable'||type==='payable';
-  if(needsName&&!name){ setMsg('m_name',type==='receivable'||type==='payable'?"Enter the person's name.":'Enter a name.'); ok=false; }
+  const needsName=type==='expense'||type==='income'||type==='receivable'||type==='payable'||type==='invest';
+  if(needsName&&!name){ setMsg('m_name',type==='receivable'||type==='payable'?"Enter the person's name.":type==='invest'?'Name this investment.':'Enter a name.'); ok=false; }
   if(!(amt>0)){ setMsg('m_amount','Enter an amount above 0.'); ok=false; }
   if(type==='repay'&&amt>payRoom()+0.001){ setMsg('m_amount',`That’s more than the ${pesoC(payRoom())} left.`); ok=false; }
   let fee=0;
@@ -1349,8 +1509,9 @@ $('entryForm').addEventListener('submit',e=>{
   if(type==='transfer'){ fields.to_account=$('f_to').value; fields.fee=r2(fee); }
   else if(type==='tithe') fields.name=name||(catById('tithe',cat)||{name:'Tithe'}).name;
   else if(type==='repay'){ fields.name=entry.person.name; fields.dir=entry.dir; }
+  else if(type==='cashout'){ fields.name=entry.inv.name; }
   else fields.name=name;
-  if(type==='receivable'||type==='payable'){ fields.old=$('f_old').checked; }
+  if(type==='receivable'||type==='payable'||type==='invest'){ fields.old=$('f_old').checked; }
   if(type==='expense') fields.fun=$('f_fun').checked;
 
   let msg='Logged';
@@ -1361,7 +1522,14 @@ $('entryForm').addEventListener('submit',e=>{
     if(type==='repay'){ const left=r2(payRoom()-t.amount); msg=left>0?`Payment saved. ${pesoC(left)} left`:'Paid in full'; }
     if((type==='receivable'||type==='payable')){ const k=normName(t.name), p=personOf(type==='receivable'?'in':'out',k);
       if(p&&p.items.length){ t.name=p.name; msg=`Added to ${p.name}’s total`; } }
-    state.txns.push(t); applyEffects(t,+1); if(type!=='repay') lastAddType=type;
+    if(type==='invest'){ const g=invOf(normName(t.name)); if(g){ t.name=g.name; msg=`Added to ${g.name}`; } else msg='Investment logged'; }
+    if(type==='cashout') t.fun_pct=settings.funPct;
+    const wasDone=type==='cashout'&&entry.inv.done;
+    state.txns.push(t); applyEffects(t,+1); if(type!=='repay'&&type!=='cashout') lastAddType=type;
+    if(type==='cashout'){ _inv=null; const g=invOf(entry.inv.key), sp=invData().split[t.id];
+      if(!wasDone&&g.done){ msg=`Your ${pesoC(g.invested)} investment has returned! 🎉`; justReturned=g.key; }
+      else if(sp.pr>0){ const f=r2(sp.pr*settings.funPct/100); msg=`${pesoC(sp.pr)} profit logged as income`+(f>0?`, ${pesoC(f)} to guilt-free`:''); }
+      else msg=`${pesoC(t.amount)} back. ${pesoC(g.left)} to go`; }
   }else{
     const t=state.txns.find(x=>x.id===entry.id); if(!t) return;
     applyEffects(t,-1); Object.assign(t,fields);
@@ -1410,6 +1578,20 @@ $('forgiveBtn').addEventListener('click',async()=>{
   if(!ok) return;
   state.txns.push({id:uid(),type:'forgive',dir,name:p.name,amount:p.left,account:'cash',date:todayStr(),created_at:new Date().toISOString(),description:''});
   save(); render(); toast(dir==='in'?`Forgave ${pesoC(p.left)}`:'Marked as cancelled');
+});
+async function reopenInv(t){
+  if(!await ask(`Reopen ${t.name}?`,'It moves back to your active investments.','Reopen')) return;
+  state.txns=state.txns.filter(x=>x.id!==t.id); save(); render(); toast('Reopened');
+}
+$('invCash').addEventListener('click',()=>openCashout(openInvKey));
+$('invMore').addEventListener('click',()=>{ const g=invOf(openInvKey); openAdd('invest',{name:g?g.name:''}); });
+$('invClose').addEventListener('click',async()=>{
+  const g=invOf(openInvKey); if(!g) return;
+  if(g.closed){ const c=g.items.filter(t=>t.type==='invclose').sort(sortNewest)[0]; if(c) reopenInv(c); return; }
+  const sub=g.done?`It moves to Closed. Your ${pesoC(g.profit)} profit stays in your records.`:`It hasn’t paid back ${pesoC(g.left)} yet. Closing just moves it to Closed; no money moves.`;
+  if(!await ask(`Close ${g.name}?`,sub,'Close')) return;
+  state.txns.push({id:uid(),type:'invclose',name:g.name,amount:0,account:'cash',date:todayStr(),created_at:new Date().toISOString(),description:''});
+  save(); render(); toast('Investment closed');
 });
 async function undoForgive(t){
   if(!await ask('Undo this?',`${t.name} will ${t.dir==='in'?'owe you':'be owed'} ${pesoC(t.amount)} again.`,'Undo')) return;
@@ -1523,7 +1705,7 @@ $('balanceSave').addEventListener('click',()=>{
 /* ============================================================
    BACKUP / RESTORE
    ============================================================ */
-function backupJSON(){ return JSON.stringify({app:'money-tracker',version:7,exported_at:new Date().toISOString(),balances:state.balances,txns:state.txns,
+function backupJSON(){ return JSON.stringify({app:'money-tracker',version:8,exported_at:new Date().toISOString(),balances:state.balances,txns:state.txns,
   categories:customCats,budgets,goals,settings:{funPct:settings.funPct}},null,2); }
 function markBackedUp(){ settings.lastBackup=todayStr(); save(); if(state.view==='home') renderHome(); }
 $('bkSave').addEventListener('click',async()=>{
@@ -1580,6 +1762,7 @@ $('seeAll').addEventListener('click',()=>{ state.recType='all'; state.recCat=nul
 $('owedBtn').addEventListener('click',()=>{ state.recType='lent'; state.recCat=null; showView('records'); });
 $('oweBtn').addEventListener('click',()=>{ state.recType='owe'; state.recCat=null; showView('records'); });
 $('goalsAdd').addEventListener('click',()=>openGoalForm(null));
+$('invNew').addEventListener('click',()=>openAdd('invest'));
 $('budManage').addEventListener('click',()=>openManage('budgets'));
 $('budCards').addEventListener('click',e=>{ const c=e.target.closest('[data-budcat]'); if(!c) return;
   state.recType='expense'; state.recCat=Number(c.dataset.budcat); state.recPeriod=c.dataset.bper; saveUi(); showView('records'); });
@@ -1590,6 +1773,8 @@ document.querySelector('.ledger').addEventListener('click',e=>{ const b=e.target
 document.addEventListener('click',e=>{
   const r=e.target.closest('.row[data-id]'); if(r){ openEdit(r.dataset.id); return; }
   const pr=e.target.closest('.row[data-person]'); if(pr){ openPerson(pr.dataset.dir,pr.dataset.person); return; }
+  const cb=e.target.closest('[data-cash]'); if(cb){ openCashout(cb.dataset.cash); return; }
+  const iv=e.target.closest('[data-inv]'); if(iv){ openInv(iv.dataset.inv); return; }
   const g=e.target.closest('.row[data-goal]'); if(g){ openGoalForm(g.dataset.goal); return; }
 });
 $('recTypes').addEventListener('click',e=>{ const b=e.target.closest('[data-v]'); if(!b) return; state.recType=b.dataset.v; state.recCat=null; renderRecords(); });
@@ -1684,7 +1869,7 @@ paintThemeChrome();
 showView('home'); placeFab();
 if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{ if(state.view==='insights') renderInsights(); });
 let rz; window.addEventListener('resize',()=>{ clearTimeout(rz); rz=setTimeout(()=>{ placeFab(); if(state.view==='insights') renderInsights(); },200); });
-if(!settings.tip31){ settings.tip31=true; save(); setTimeout(()=>toast('New: swipe sideways to change pages. Drag + to move it, hold it for Transfer.',5200),900); }
+if(!settings.tip32){ settings.tip32=true; save(); setTimeout(()=>toast('New: Investments. Swipe to the third page, or tap + then Invest.',5200),900); }
 </script>
 </body>
 </html>
