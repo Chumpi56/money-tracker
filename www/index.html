@@ -36,9 +36,9 @@
   --lav:#DBD4FF; --plum:#723480; --olive:#808034; --accent:#723480;
   --in:#5E5E22; --out:#723480; --give:#4B3C9E; --owed:#7A5A10; --danger:#9B2C3A;
   --tile-in:rgba(128,128,52,.16); --tile-out:rgba(114,52,128,.12); --tile-give:rgba(75,60,158,.12); --tile-owed:rgba(122,90,16,.12); --tile-x:#DBD4FF;
-  --gcash-bg:#DBD4FF; --gcash-fg:#723480;
-  --mari-bg:#723480;  --mari-fg:#FFFFE3;
-  --cash-bg:#696929;  --cash-fg:#FFFFE3;
+  /* wallet colours: 1 lavender, 2 plum, 3 olive, 4 wheat, 5 mauve, 6 straw */
+  --w1-bg:#DBD4FF; --w1-fg:#723480; --w2-bg:#723480; --w2-fg:#FFFFE3; --w3-bg:#696929; --w3-fg:#FFFFE3;
+  --w4-bg:#C9C07A; --w4-fg:#241A26; --w5-bg:#8A5797; --w5-fg:#FFFFE3; --w6-bg:#EDE6B8; --w6-fg:#241A26;
   --pocket-bg:#241A26; --pocket-fg:#FFFFE3; --pocket-sub:#DBD4FF; --pocket-line:transparent;
   --chip-bg:#DBD4FF; --chip-fg:#241A26;
   --fun-bg:#DBD4FF; --fun-fg:#241A26; --fun-num:#723480; --fun-track:rgba(114,52,128,.18); --fun-fill:#723480; --fun-line:transparent;
@@ -55,7 +55,8 @@
   --soft:#1C1616; --soft-2:#140F0F; --field:#110D0D; --field-line:#5C4E4E; --accent:#D1D0D0;
   --in:#B5BF85; --out:#D99A9A; --give:#B3A8E0; --owed:#D8BE85; --danger:#E08A8A;
   --tile-in:#1E201A; --tile-out:#2A2222; --tile-give:#1E1C26; --tile-owed:#26211A; --tile-x:#2A2222;
-  --gcash-bg:#5C4E4E; --gcash-fg:#D1D0D0; --mari-bg:#988686; --mari-fg:#000000; --cash-bg:#D1D0D0; --cash-fg:#000000;
+  --w1-bg:#5C4E4E; --w1-fg:#D1D0D0; --w2-bg:#988686; --w2-fg:#000000; --w3-bg:#D1D0D0; --w3-fg:#000000;
+  --w4-bg:#2E2626; --w4-fg:#D1D0D0; --w5-bg:#B8A9A9; --w5-fg:#000000; --w6-bg:#3F3535; --w6-fg:#D1D0D0;
   --pocket-bg:#000000; --pocket-fg:#D1D0D0; --pocket-sub:#988686; --pocket-line:#5C4E4E;
   --chip-bg:#5C4E4E; --chip-fg:#D1D0D0;
   --fun-bg:#120E0E; --fun-fg:#D1D0D0; --fun-num:#B3A8E0; --fun-track:#2A2222; --fun-fill:#B3A8E0; --fun-line:#5C4E4E;
@@ -72,7 +73,8 @@
   --soft:#1C1616; --soft-2:#140F0F; --field:#110D0D; --field-line:#5C4E4E; --accent:#D1D0D0;
   --in:#B5BF85; --out:#D99A9A; --give:#B3A8E0; --owed:#D8BE85; --danger:#E08A8A;
   --tile-in:#1E201A; --tile-out:#2A2222; --tile-give:#1E1C26; --tile-owed:#26211A; --tile-x:#2A2222;
-  --gcash-bg:#5C4E4E; --gcash-fg:#D1D0D0; --mari-bg:#988686; --mari-fg:#000000; --cash-bg:#D1D0D0; --cash-fg:#000000;
+  --w1-bg:#5C4E4E; --w1-fg:#D1D0D0; --w2-bg:#988686; --w2-fg:#000000; --w3-bg:#D1D0D0; --w3-fg:#000000;
+  --w4-bg:#2E2626; --w4-fg:#D1D0D0; --w5-bg:#B8A9A9; --w5-fg:#000000; --w6-bg:#3F3535; --w6-fg:#D1D0D0;
   --pocket-bg:#000000; --pocket-fg:#D1D0D0; --pocket-sub:#988686; --pocket-line:#5C4E4E;
   --chip-bg:#5C4E4E; --chip-fg:#D1D0D0;
   --fun-bg:#120E0E; --fun-fg:#D1D0D0; --fun-num:#B3A8E0; --fun-track:#2A2222; --fun-fill:#B3A8E0; --fun-line:#5C4E4E;
@@ -138,9 +140,20 @@ svg{flex:0 0 auto;}
 .card .nm{font-size:14px;font-weight:700;}
 .card .v{font-family:var(--display);font-size:20px;font-weight:700;letter-spacing:-.01em;}
 .card .v.unset{font-family:var(--body);font-size:13px;font-weight:700;opacity:.85;}
-.card.gcash{background:var(--gcash-bg);color:var(--gcash-fg);}
-.card.maribank{background:var(--mari-bg);color:var(--mari-fg);}
-.card.cash{background:var(--cash-bg);color:var(--cash-fg);}
+.wc1{background:var(--w1-bg);color:var(--w1-fg);} .wc2{background:var(--w2-bg);color:var(--w2-fg);} .wc3{background:var(--w3-bg);color:var(--w3-fg);}
+.wc4{background:var(--w4-bg);color:var(--w4-fg);} .wc5{background:var(--w5-bg);color:var(--w5-fg);} .wc6{background:var(--w6-bg);color:var(--w6-fg);}
+/* wallets page */
+.wlist{display:flex;flex-direction:column;gap:10px;}
+.wrow{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:68px;border:none;border-radius:20px;padding:14px 18px;text-align:left;transition:transform .2s cubic-bezier(.3,1.4,.5,1);}
+.wrow:hover{transform:translateY(-2px);}
+.wrow .wn{font-size:15px;font-weight:800;display:flex;flex-direction:column;gap:2px;min-width:0;overflow-wrap:anywhere;}
+.wrow .wn small{font-size:12px;font-weight:700;opacity:.8;}
+.wrow .wv{font-family:var(--display);font-size:22px;font-weight:800;white-space:nowrap;letter-spacing:-.01em;}
+.wrow .wv.unset{font-family:var(--body);font-size:13px;font-weight:700;opacity:.85;}
+.swatches{display:flex;gap:10px;flex-wrap:wrap;}
+.sw{width:44px;height:44px;border-radius:14px;border:2.5px solid transparent;}
+.sw.on{border-color:var(--ink);box-shadow:inset 0 0 0 3px var(--sheet-bg);}
+.wbar{height:12px;border-radius:9px;}
 .pocket{position:relative;border-radius:24px;background:var(--pocket-bg);color:var(--pocket-fg);border:1.5px solid var(--pocket-line);
   padding:20px 20px 18px;display:flex;flex-direction:column;gap:10px;box-shadow:0 -8px 18px -12px var(--shadow);}
 .pocket .lbl{font-size:13px;font-weight:600;color:var(--pocket-sub);}
@@ -319,8 +332,7 @@ svg{flex:0 0 auto;}
 .acctpick .b{font-size:12px;font-weight:600;opacity:.85;}
 .acctpick select{appearance:none;-webkit-appearance:none;border:none;background:transparent;color:inherit;font-size:16px;font-weight:800;padding:0;width:100%;}
 .acctpick select option{color:#241A26;background:#FFFFFF;}
-.acctpick.gcash{background:var(--gcash-bg);color:var(--gcash-fg);} .acctpick.maribank{background:var(--mari-bg);color:var(--mari-fg);}
-.acctpick.cash{background:var(--cash-bg);color:var(--cash-fg);}
+
 .swap{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--field-line);background:var(--bg);display:grid;place-items:center;transition:transform .3s;}
 .swap:active{transform:rotate(180deg);}
 .preview{border-radius:16px;background:var(--soft);padding:12px 14px;display:flex;flex-direction:column;gap:8px;}
@@ -401,6 +413,7 @@ svg{flex:0 0 auto;}
   <header class="top">
     <nav class="dots" id="dots" aria-label="Pages">
       <button type="button" class="dot" data-view="home" aria-label="Home"><i></i></button>
+      <button type="button" class="dot" data-view="wallets" aria-label="Wallets"><i></i></button>
       <button type="button" class="dot" data-view="records" aria-label="Records"><i></i></button>
       <button type="button" class="dot" data-view="invest" aria-label="Investments"><i></i></button>
       <button type="button" class="dot" data-view="budgets" aria-label="Budgets"><i></i></button>
@@ -455,6 +468,14 @@ svg{flex:0 0 auto;}
       <div class="sec-head"><h2 id="h-recent">Recent</h2><button type="button" class="link" id="seeAll">See all</button></div>
       <div class="list" id="recentList"></div>
     </section>
+  </main>
+
+  <!-- ═════════ WALLETS ═════════ -->
+  <main class="view" id="view-wallets" hidden>
+    <div class="sumline" id="walSummary"></div>
+    <div class="wlist" id="walList"></div>
+    <button type="button" class="btn primary wide" id="walAdd">Add wallet</button>
+    <p class="fine">Wallets marked “On Home” appear in the stack on your Home page. Your total balance always counts every wallet.</p>
   </main>
 
   <!-- ═════════ RECORDS ═════════ -->
@@ -538,11 +559,11 @@ svg{flex:0 0 auto;}
     <form id="entryForm" autocomplete="off" novalidate class="stack" style="gap:16px">
       <div class="pick" id="g_pick">
         <div class="acctpick" id="pickFrom"><span class="k">From</span>
-          <select id="f_from" aria-label="From account"><option value="cash">Cash</option><option value="maribank">Maribank</option><option value="gcash">GCash</option></select>
+          <select id="f_from" aria-label="From account" class="acctsel"></select>
           <span class="b" id="fromBal"></span></div>
         <button type="button" class="swap" id="swapBtn" aria-label="Swap accounts"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h14l-4-4"/><path d="M20 16H6l4 4"/></svg></button>
         <div class="acctpick" id="pickTo"><span class="k">To</span>
-          <select id="f_to" aria-label="To account"><option value="cash">Cash</option><option value="maribank">Maribank</option><option value="gcash">GCash</option></select>
+          <select id="f_to" aria-label="To account" class="acctsel"></select>
           <span class="b" id="toBal"></span></div>
       </div>
       <span class="msg" id="m_to"></span>
@@ -558,7 +579,7 @@ svg{flex:0 0 auto;}
         <div class="fld" id="g_fee"><label for="f_fee">Fee (required)</label>
           <input type="number" id="f_fee" class="mid" placeholder="₱" step="0.01" min="0" inputmode="decimal"><span class="msg" id="m_fee"></span></div>
         <div class="fld" id="g_account"><label for="f_account" id="lbl_account">Paid from</label>
-          <select id="f_account"><option value="cash">Cash</option><option value="maribank">Maribank</option><option value="gcash">GCash</option></select></div>
+          <select id="f_account" class="acctsel"></select></div>
       </div>
       <div class="fees" id="feeChips" role="group" aria-label="Common fees"><button type="button" data-fee="0">No fee</button><button type="button" data-fee="10">₱10</button><button type="button" data-fee="15">₱15</button><button type="button" data-fee="25">₱25</button></div>
       <div class="fees" id="fullChips" role="group" aria-label="Quick amounts"></div>
@@ -606,6 +627,36 @@ svg{flex:0 0 auto;}
     <button type="button" class="btn primary wide" id="invCash">Cash out</button>
     <div class="acts2"><button type="button" class="btn ghost sm" id="invMore">Add more</button><span class="grow"></span><button type="button" class="btn danger sm" id="invClose">Close investment</button></div>
     <section><div class="sec-head"><h2>History</h2></div><div class="list" id="invList"></div></section>
+  </section>
+</div>
+
+<!-- Wallet page -->
+<div class="overlay" id="walSheet" hidden>
+  <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="walName">
+    <div class="grab" aria-hidden="true"></div>
+    <div class="sh-head"><h2 id="walName">Wallet</h2>
+      <button type="button" class="closebtn" data-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="wbar" id="walBar" aria-hidden="true"></div>
+    <div class="phero"><span class="k">Balance</span><span class="v" id="walV">₱0</span></div>
+    <div class="strip" id="walStrip"></div>
+    <div class="acts2"><button type="button" class="btn ghost sm" id="walSetBal">Set balance</button><button type="button" class="btn ghost sm" id="walEdit">Edit wallet</button></div>
+    <section><div class="sec-head"><h2>Transactions</h2><span class="aside" id="walCount"></span></div><div class="list" id="walTx"></div></section>
+  </section>
+</div>
+
+<!-- Wallet form -->
+<div class="overlay top2" id="walForm" hidden>
+  <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="walFormTitle">
+    <div class="grab" aria-hidden="true"></div>
+    <div class="sh-head"><h2 id="walFormTitle">New wallet</h2>
+      <button type="button" class="closebtn" data-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="fld"><label for="w_name">Name</label><input type="text" id="w_name" maxlength="24" placeholder="e.g. BPI, Maya, GoTyme"><span class="msg" id="m_wname"></span></div>
+    <div class="fld"><span class="label" style="font-size:13px;font-weight:700;color:var(--muted)">Colour</span><div class="swatches" id="w_colors" role="radiogroup" aria-label="Wallet colour"></div></div>
+    <div class="fld" id="w_balWrap"><label for="w_bal">Current balance (optional)</label><input type="number" id="w_bal" class="mid" placeholder="₱0" step="0.01" min="0" inputmode="decimal"></div>
+    <label class="switch"><span class="st"><b>Show on Home</b><span>Appears in the wallet stack on your Home page.</span></span><input type="checkbox" id="w_show"><span class="knob" aria-hidden="true"></span></label>
+    <div class="acts2" id="w_order"><button type="button" class="btn ghost sm" id="w_up">Move up</button><button type="button" class="btn ghost sm" id="w_down">Move down</button><span class="grow"></span><button type="button" class="btn danger sm" id="w_del">Delete wallet</button></div>
+    <p class="fine" id="w_delNote" hidden></p>
+    <button type="button" class="btn primary wide" id="w_save">Save wallet</button>
   </section>
 </div>
 
@@ -693,11 +744,16 @@ svg{flex:0 0 auto;}
    People are grouped by name, ignoring capitals and extra spaces.
    ============================================================ */
 const LS={txn:'moneyTracker.txns',bals:'moneyTracker.balances',bal:'moneyTracker.balance',old:'moneyTracker.expenses',theme:'moneyTracker.theme',
-  cats:'moneyTracker.cats',budgets:'moneyTracker.budgets',goals:'moneyTracker.goals',settings:'moneyTracker.settings',ui:'moneyTracker.ui',fab:'moneyTracker.fab'};
+  wallets:'moneyTracker.wallets',cats:'moneyTracker.cats',budgets:'moneyTracker.budgets',goals:'moneyTracker.goals',settings:'moneyTracker.settings',ui:'moneyTracker.ui',fab:'moneyTracker.fab'};
 
-const ACCOUNTS=[{id:'gcash',name:'GCash'},{id:'maribank',name:'Maribank'},{id:'cash',name:'Cash'}];
-const ACCT={}; ACCOUNTS.forEach(a=>ACCT[a.id]=a);
-const acctOf=id=>ACCT[id]||ACCT.cash;
+/* wallets: any number, user-named. Deleted wallets stay in the list (deleted:true) so old entries keep their name. */
+const DEFAULT_WALLETS=[{id:'gcash',name:'GCash',color:1,show:true},{id:'maribank',name:'Maribank',color:2,show:true},{id:'cash',name:'Cash',color:3,show:true}];
+function normW(w){ return {id:String(w.id),name:String(w.name||'Wallet').slice(0,24),color:Math.min(6,Math.max(1,Number(w.color)||1)),show:!!w.show,deleted:!!w.deleted}; }
+function loadWallets(){ const w=load(LS.wallets,null); return Array.isArray(w)&&w.length?w.map(normW):DEFAULT_WALLETS.map(normW); }
+let WALLETS=loadWallets(), ACCOUNTS=[], ACCT={};
+function syncWallets(){ ACCOUNTS=WALLETS.filter(w=>!w.deleted); ACCT={}; WALLETS.forEach(w=>ACCT[w.id]=w); }
+syncWallets();
+const acctOf=id=>{ const w=ACCT[id]; return !w?{id,name:'Unknown wallet',color:4,show:false,deleted:true}:w.deleted?Object.assign({},w,{name:w.name+' (deleted)'}):w; };
 
 const P={
   food:'<path d="M7 3v8a2 2 0 0 0 4 0V3"/><path d="M9 11v10"/><path d="M17 3c-1.7 0-3 2-3 5s1.3 4 3 4v9"/>',
@@ -756,11 +812,12 @@ function load(key,fb){ try{const v=localStorage.getItem(key);return v===null?fb:
 function put(key,v){ try{ localStorage.setItem(key,JSON.stringify(v)); return true; }catch(e){ return false; } }
 function num(v){ return typeof v==='number'&&isFinite(v)?v:null; }
 const r2=n=>+(+n).toFixed(2);
+function normBals(b){ const out={}; if(b&&typeof b==='object') for(const k in b) out[k]=num(b[k]); WALLETS.forEach(w=>{ if(!(w.id in out)) out[w.id]=null; }); return out; }
 function loadBalances(){
   const b=load(LS.bals,null);
-  if(b&&typeof b==='object') return {cash:num(b.cash), maribank:num(b.maribank), gcash:num(b.gcash)};
+  if(b&&typeof b==='object') return normBals(b);
   const old=load(LS.bal,null);
-  return {cash:typeof old==='number'?old:null, maribank:null, gcash:null};
+  return normBals({cash:typeof old==='number'?old:null});
 }
 function fromV1(e){ return {id:e.id||uid(),type:'expense',name:e.item_name||e.name||'(untitled)',amount:Number(e.amount)||0,mode:e.mode||'cash',
   category_id:e.category_id?Number(e.category_id):null,description:e.description||'',date:e.expense_date||e.date||todayStr(),
@@ -809,7 +866,7 @@ let state={view:'home',recType:'all',recCat:null,recPeriod:'month',insPeriod:'mo
 try{ const ui=load(LS.ui,{}); ['recPeriod','insPeriod'].forEach(k=>{ if(ui[k]) state[k]=ui[k]; }); }catch(e){}
 
 function save(){ _inv=null;
-  const ok=put(LS.txn,state.txns)&&put(LS.bals,state.balances)&&put(LS.settings,settings)&&put(LS.cats,customCats)&&put(LS.budgets,budgets)&&put(LS.goals,goals);
+  const ok=put(LS.txn,state.txns)&&put(LS.bals,state.balances)&&put(LS.wallets,WALLETS)&&put(LS.settings,settings)&&put(LS.cats,customCats)&&put(LS.budgets,budgets)&&put(LS.goals,goals);
   if(!ok) toast("Couldn't save on this device");
 }
 const saveUi=()=>put(LS.ui,{recPeriod:state.recPeriod,insPeriod:state.insPeriod});
@@ -950,8 +1007,8 @@ function toggleTheme(){
 }
 if(mq&&mq.addEventListener) mq.addEventListener('change',()=>{ paintThemeChrome(); if(state.view==='insights') renderInsights(); });
 
-const VIEW_ORDER=['home','records','invest','budgets','goals','insights'];
-const VIEW_TITLE={home:'Your money',records:'Records',invest:'Investments',budgets:'Budgets',goals:'Goals',insights:'Insights'};
+const VIEW_ORDER=['home','wallets','records','invest','budgets','goals','insights'];
+const VIEW_TITLE={home:'Your money',wallets:'Wallets',records:'Records',invest:'Investments',budgets:'Budgets',goals:'Goals',insights:'Insights'};
 function moveDots(pos){ $('dotInd').style.transform=`translateX(${pos*36+3}px)`; }
 function showView(v){
   const from=state.view; state.view=v; const dir=VIEW_ORDER.indexOf(v)>VIEW_ORDER.indexOf(from)?'enter-r':'enter-l';
@@ -962,9 +1019,10 @@ function showView(v){
   moveDots(VIEW_ORDER.indexOf(v)); window.scrollTo(0,0); render();
 }
 function render(){ _inv=null;
-  ({home:renderHome,records:renderRecords,invest:renderInvest,budgets:renderBudgets,goals:renderGoals,insights:renderInsights})[state.view]();
+  ({home:renderHome,wallets:renderWallets,records:renderRecords,invest:renderInvest,budgets:renderBudgets,goals:renderGoals,insights:renderInsights})[state.view]();
   if(!$('personSheet').hidden&&openPersonRef) renderPerson();
   if(!$('invSheet').hidden&&openInvKey) renderInv();
+  if(!$('walSheet').hidden&&openWalId) renderWal();
 }
 
 /* ============================================================
@@ -982,10 +1040,11 @@ function whoLine(list){ const open=list.filter(p=>p.left>0);
   return esc(open[0].name)+(open.length>1?` and ${open.length-1} other${open.length>2?'s':''}`:''); }
 function renderHome(){
   const bal=currentBalance(), mT=totals('month');
-  $('wallet').innerHTML=ACCOUNTS.map(a=>{ const v=state.balances[a.id];
-    return `<button type="button" class="card ${a.id}" data-acct="${a.id}" aria-label="${a.name}: ${typeof v==='number'?peso(v):'not set'}. Tap to set balance">
-      <span class="nm">${a.name}</span>${typeof v==='number'?`<span class="v">${pesoC(v)}</span>`:`<span class="v unset">Tap to set</span>`}</button>`; }).join('')+
-    `<div class="pocket"><span class="lbl">Total balance</span><span class="total" id="totalVal"></span>
+  const shown=ACCOUNTS.filter(a=>a.show), hiddenN=ACCOUNTS.length-shown.length;
+  $('wallet').innerHTML=shown.map(a=>{ const v=state.balances[a.id];
+    return `<button type="button" class="card wc${a.color}" data-acct="${a.id}" aria-label="${esc(a.name)}: ${typeof v==='number'?peso(v):'not set'}. Open wallet">
+      <span class="nm">${esc(a.name)}</span>${typeof v==='number'?`<span class="v">${pesoC(v)}</span>`:`<span class="v unset">Tap to set</span>`}</button>`; }).join('')+
+    `<div class="pocket"><span class="lbl">${hiddenN>0?`Total balance, all ${ACCOUNTS.length} wallets`:'Total balance'}</span><span class="total" id="totalVal"></span>
       ${mT.income>0?`<span class="chip">${mT.net>=0?pesoC(mT.net)+' left from this month’s income':pesoC(-mT.net)+' over this month’s income'}</span>`:''}</div>`;
   const tv=$('totalVal');
   if(bal===null){ tv.classList.add('unset'); tv.textContent='Tap an account above to set its balance'; lastBalance=null; }
@@ -1020,6 +1079,70 @@ function renderHome(){
   const recent=state.txns.slice().sort(sortNewest).slice(0,5);
   $('recentList').innerHTML=recent.length?recent.map(rowHTML).join(''):`<div class="empty">Nothing logged yet. Tap + to add your first entry.</div>`;
 }
+
+/* wallets page */
+function walletTx(id){ return state.txns.filter(t=>t.account===id||t.to_account===id); }
+function renderWallets(){
+  const tot=currentBalance();
+  $('walSummary').innerHTML=`<span><b>${ACCOUNTS.length}</b> ${ACCOUNTS.length===1?'wallet':'wallets'}</span>`+(tot!==null?`<span>Total <b>${pesoC(tot)}</b></span>`:'')+`<span>${ACCOUNTS.filter(a=>a.show).length} on Home</span>`;
+  $('walList').innerHTML=ACCOUNTS.map(a=>{ const v=state.balances[a.id];
+    return `<button type="button" class="wrow wc${a.color}" data-wal="${esc(a.id)}"><span class="wn">${esc(a.name)}${a.show?'<small>On Home</small>':''}</span>
+      ${typeof v==='number'?`<span class="wv">${pesoC(v)}</span>`:'<span class="wv unset">Balance not set</span>'}</button>`; }).join('');
+}
+let openWalId=null;
+function openWal(id){ openWalId=id; renderWal(); openOverlay('walSheet'); }
+function renderWal(){
+  const w=ACCT[openWalId]; if(!w||w.deleted){ closeOverlay('walSheet'); openWalId=null; return; }
+  const v=state.balances[w.id], tx=walletTx(w.id).sort(sortNewest), ym=todayStr().slice(0,7);
+  let inn=0,out=0; tx.forEach(t=>{ if(t.date.slice(0,7)!==ym) return; const d=effects(t)[w.id]||0; if(d>0) inn+=d; else out-=d; });
+  $('walName').textContent=w.name; $('walBar').className='wbar wc'+w.color;
+  $('walV').textContent=typeof v==='number'?peso(v):'Not set'; $('walV').className='v'+(typeof v==='number'?'':' done');
+  $('walStrip').innerHTML=`<div><span class="k">In this month</span><span class="v c-in">${pesoC(inn)}</span></div>
+    <div><span class="k">Out this month</span><span class="v c-out">${pesoC(out)}</span></div>
+    <div><span class="k">Entries</span><span class="v">${tx.length}</span></div>`;
+  $('walCount').textContent=tx.length?'All time, newest first':'';
+  $('walTx').innerHTML=tx.length?tx.map(rowHTML).join(''):'<div class="empty">No transactions with this wallet yet.</div>';
+}
+let walEdit=null, walColor=1;
+function paintSwatches(){ $('w_colors').innerHTML=[1,2,3,4,5,6].map(c=>`<button type="button" class="sw wc${c}${c===walColor?' on':''}" data-c="${c}" role="radio" aria-checked="${c===walColor}" aria-label="Colour ${c}"></button>`).join(''); }
+function openWalForm(id){
+  walEdit=id?ACCT[id]:null; const w=walEdit;
+  $('walFormTitle').textContent=w?'Edit wallet':'New wallet';
+  $('w_name').value=w?w.name:''; $('w_bal').value=''; $('w_balWrap').hidden=!!w;
+  const used=ACCOUNTS.map(a=>a.color); walColor=w?w.color:([1,2,3,4,5,6].find(c=>!used.includes(c))||1); paintSwatches();
+  $('w_show').checked=w?w.show:ACCOUNTS.filter(a=>a.show).length<3;
+  $('w_order').hidden=!w; setMsg('m_wname','');
+  const bal=w?state.balances[w.id]:null, hasMoney=typeof bal==='number'&&Math.abs(bal)>0.004;
+  $('w_del').disabled=!w||hasMoney||ACCOUNTS.length<=1;
+  $('w_delNote').hidden=!(w&&(hasMoney||ACCOUNTS.length<=1));
+  $('w_delNote').textContent=!w?'':ACCOUNTS.length<=1?'You need at least one wallet.':`To delete this wallet, move or spend its ${pesoC(bal)} first. Once it’s at ₱0 you can delete it; its transactions stay in your records.`;
+  openOverlay('walForm');
+}
+$('w_colors').addEventListener('click',e=>{ const b=e.target.closest('[data-c]'); if(!b) return; walColor=Number(b.dataset.c); paintSwatches(); });
+$('w_save').addEventListener('click',()=>{
+  const name=$('w_name').value.trim().replace(/\s+/g,' ');
+  if(!name){ setMsg('m_wname','Give this wallet a name.'); return; }
+  if(ACCOUNTS.some(a=>a!==walEdit&&a.name.toLowerCase()===name.toLowerCase())){ setMsg('m_wname','You already have a wallet with that name.'); return; }
+  if(walEdit){ Object.assign(walEdit,{name,color:walColor,show:$('w_show').checked}); }
+  else{ const w=normW({id:'w'+uid(),name,color:walColor,show:$('w_show').checked}); WALLETS.push(w);
+    const b=parseFloat($('w_bal').value); state.balances[w.id]=isNaN(b)?null:r2(b); }
+  syncWallets(); save(); closeOverlay('walForm'); render(); toast(walEdit?'Wallet saved':`${name} added`);
+});
+function moveWal(dir){ if(!walEdit) return; const list=ACCOUNTS, i=list.indexOf(walEdit), j=i+dir; if(j<0||j>=list.length) return;
+  const a=WALLETS.indexOf(list[i]), b=WALLETS.indexOf(list[j]); [WALLETS[a],WALLETS[b]]=[WALLETS[b],WALLETS[a]];
+  syncWallets(); save(); render(); toast(dir<0?'Moved up':'Moved down'); }
+$('w_up').addEventListener('click',()=>moveWal(-1)); $('w_down').addEventListener('click',()=>moveWal(1));
+$('w_del').addEventListener('click',async()=>{
+  const w=walEdit; if(!w) return; const bal=state.balances[w.id];
+  if((typeof bal==='number'&&Math.abs(bal)>0.004)||ACCOUNTS.length<=1) return;
+  const n=walletTx(w.id).length;
+  if(!await ask(`Delete ${w.name}?`,n?`Its ${n} ${n===1?'transaction stays':'transactions stay'} in your records, marked “${w.name} (deleted)”.`:'It has no transactions.','Delete')) return;
+  w.deleted=true; w.show=false; syncWallets(); save(); closeOverlay('walForm'); closeOverlay('walSheet'); openWalId=null; render(); toast(`${w.name} deleted`);
+});
+$('walAdd').addEventListener('click',()=>openWalForm(null));
+$('walEdit').addEventListener('click',()=>openWalForm(openWalId));
+$('walSetBal').addEventListener('click',()=>openBalance(openWalId));
+$('walList').addEventListener('click',e=>{ const b=e.target.closest('[data-wal]'); if(b) openWal(b.dataset.wal); });
 
 /* investments page */
 function invRow(g){
@@ -1420,7 +1543,16 @@ function updateFunAvail(){
   if(entry.mode==='edit'){ const t=state.txns.find(x=>x.id===entry.id); if(t&&t.fun) avail+=Number(t.amount); }
   $('funAvail').textContent=`${pesoC(avail)} available. Still counts in its category.`;
 }
-function resetForm(){ $('entryForm').reset(); $('f_date').value=todayStr(); clearMsgs(); $('delBtn').hidden=true; $('f_from').value='maribank'; $('f_to').value='cash'; }
+function fillAcctSelects(keep){
+  const ids=ACCOUNTS.map(a=>a.id); (keep||[]).forEach(id=>{ if(id&&!ids.includes(id)) ids.push(id); });
+  const html=ids.map(id=>`<option value="${esc(id)}">${esc(acctOf(id).name)}</option>`).join('');
+  document.querySelectorAll('.acctsel').forEach(s=>s.innerHTML=html);
+}
+function resetForm(keep){ $('entryForm').reset(); fillAcctSelects(keep); $('f_date').value=todayStr(); clearMsgs(); $('delBtn').hidden=true;
+  // transfers default to the last transfer's From/To, else a bank to Cash
+  const lt=state.txns.filter(t=>t.type==='transfer'&&ACCT[t.account]&&!ACCT[t.account].deleted&&ACCT[t.to_account]&&!ACCT[t.to_account].deleted).sort(sortNewest)[0];
+  const from=lt?ACCT[lt.account]:(ACCOUNTS.find(a=>a.id!=='cash')||ACCOUNTS[0]), to=lt?ACCT[lt.to_account]:(ACCOUNTS.find(a=>a.id==='cash'&&a!==from)||ACCOUNTS.find(a=>a!==from)||from);
+  if(from) $('f_from').value=from.id; if(to) $('f_to').value=to.id; if(ACCOUNTS[0]) $('f_account').value=ACCT.cash&&!ACCT.cash.deleted?'cash':ACCOUNTS[0].id; }
 function openAdd(type,opts={}){
   entry={mode:'add',type:type||lastAddType,id:null,dir:null,person:null,inv:null};
   resetForm();
@@ -1443,7 +1575,7 @@ function openEdit(id){
   if(t.type==='forgive'){ undoForgive(t); return; }
   if(t.type==='invclose'){ reopenInv(t); return; }
   entry={mode:'edit',type:t.type,id:t.id,dir:t.dir||null,person:t.type==='repay'?personOf(t.dir,normName(t.name)):null,inv:t.type==='cashout'?invOf(normName(t.name)):null};
-  resetForm(); fillCats(t.type,t.category_id);
+  resetForm([t.account,t.to_account]); fillCats(t.type,t.category_id);
   $('f_name').value=(t.type==='transfer'||t.type==='repay'||t.type==='cashout')?'':(t.name||''); $('f_amount').value=t.amount; $('f_date').value=t.date; $('f_desc').value=t.description||'';
   if(t.type==='transfer'){ $('f_from').value=t.account; $('f_to').value=t.to_account; $('f_fee').value=t.fee??0; } else $('f_account').value=t.account;
   $('f_old').checked=!!t.old; $('f_fun').checked=!!t.fun;
@@ -1462,7 +1594,7 @@ $('fullChips').addEventListener('click',e=>{ const b=e.target.closest('[data-amt
 
 function updatePreview(){
   const from=$('f_from').value, to=$('f_to').value, amt=parseFloat($('f_amount').value)||0, feeRaw=$('f_fee').value.trim(), fee=parseFloat(feeRaw)||0;
-  $('pickFrom').className='acctpick '+from; $('pickTo').className='acctpick '+to;
+  $('pickFrom').className='acctpick wc'+acctOf(from).color; $('pickTo').className='acctpick wc'+acctOf(to).color;
   let before={};
   if(entry.mode==='edit'){ const old=state.txns.find(x=>x.id===entry.id); if(old) before=effects(old); }
   const base=id=>{ const c=state.balances[id]; return typeof c==='number'?c-(before[id]||0):null; };
@@ -1690,7 +1822,7 @@ $('funPct').addEventListener('change',()=>{ let v=Math.round(parseFloat($('funPc
 /* balance dialog */
 let balanceEditing='cash';
 function openBalance(id){
-  balanceEditing=ACCT[id]?id:'cash'; const cur=state.balances[balanceEditing];
+  balanceEditing=ACCT[id]?id:ACCOUNTS[0].id; const cur=state.balances[balanceEditing];
   $('balanceTitle').textContent=`Set your ${acctOf(balanceEditing).name} balance`;
   $('balanceInput').value=typeof cur==='number'?cur:''; setMsg('m_balance','');
   openOverlay('balanceSheet'); setTimeout(()=>$('balanceInput').focus(),60);
@@ -1705,7 +1837,7 @@ $('balanceSave').addEventListener('click',()=>{
 /* ============================================================
    BACKUP / RESTORE
    ============================================================ */
-function backupJSON(){ return JSON.stringify({app:'money-tracker',version:8,exported_at:new Date().toISOString(),balances:state.balances,txns:state.txns,
+function backupJSON(){ return JSON.stringify({app:'money-tracker',version:9,exported_at:new Date().toISOString(),wallets:WALLETS,balances:state.balances,txns:state.txns,
   categories:customCats,budgets,goals,settings:{funPct:settings.funPct}},null,2); }
 function markBackedUp(){ settings.lastBackup=todayStr(); save(); if(state.view==='home') renderHome(); }
 $('bkSave').addEventListener('click',async()=>{
@@ -1736,9 +1868,10 @@ async function restoreFrom(text){
   const txns=Array.isArray(data.txns)?data.txns:Array.isArray(data.expenses)?data.expenses.map(fromV1):null;
   if(!txns){ toast("That isn't a Money Tracker backup."); return; }
   if(!await ask('Restore this backup?',`It has ${txns.length} entries and replaces everything on this device.`,'Restore')) return;
+  WALLETS=Array.isArray(data.wallets)&&data.wallets.length?data.wallets.map(normW):DEFAULT_WALLETS.map(normW); syncWallets();
   state.txns=migrate(txns.map(normalizeTxn));
-  if(data.balances&&typeof data.balances==='object') state.balances={cash:num(data.balances.cash),maribank:num(data.balances.maribank),gcash:num(data.balances.gcash)};
-  else if(typeof data.balance==='number'||data.balance===null) state.balances={cash:num(data.balance),maribank:null,gcash:null};
+  if(data.balances&&typeof data.balances==='object') state.balances=normBals(data.balances);
+  else if(typeof data.balance==='number'||data.balance===null) state.balances=normBals({cash:num(data.balance)});
   customCats=Object.assign({expense:[],income:[]},data.categories||{});
   budgets=normBudgets(data.budgets);
   goals=Array.isArray(data.goals)?data.goals:[];
@@ -1767,7 +1900,7 @@ $('budManage').addEventListener('click',()=>openManage('budgets'));
 $('budCards').addEventListener('click',e=>{ const c=e.target.closest('[data-budcat]'); if(!c) return;
   state.recType='expense'; state.recCat=Number(c.dataset.budcat); state.recPeriod=c.dataset.bper; saveUi(); showView('records'); });
 $('chipCat').addEventListener('click',()=>{ state.recCat=null; renderRecords(); });
-$('wallet').addEventListener('click',e=>{ const b=e.target.closest('[data-acct]'); if(b) openBalance(b.dataset.acct); });
+$('wallet').addEventListener('click',e=>{ const b=e.target.closest('[data-acct]'); if(b) openWal(b.dataset.acct); });
 document.querySelector('.ledger').addEventListener('click',e=>{ const b=e.target.closest('[data-p]'); if(!b) return;
   state.recPeriod=b.dataset.p; state.recType=b.dataset.type; state.recCat=null; saveUi(); showView('records'); });
 document.addEventListener('click',e=>{
@@ -1869,7 +2002,7 @@ paintThemeChrome();
 showView('home'); placeFab();
 if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{ if(state.view==='insights') renderInsights(); });
 let rz; window.addEventListener('resize',()=>{ clearTimeout(rz); rz=setTimeout(()=>{ placeFab(); if(state.view==='insights') renderInsights(); },200); });
-if(!settings.tip32){ settings.tip32=true; save(); setTimeout(()=>toast('New: Investments. Swipe to the third page, or tap + then Invest.',5200),900); }
+if(!settings.tip33){ settings.tip33=true; save(); setTimeout(()=>toast('New: Wallets. Add your own banks on the second page, and pick which ones show here.',5200),900); }
 </script>
 </body>
 </html>

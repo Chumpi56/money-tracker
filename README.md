@@ -1,6 +1,6 @@
 # Money Tracker
 
-A personal finance app for Android that works fully offline. It tracks money across three accounts (Cash, Maribank and GCash), along with spending, budgets, loans, tithes and savings goals. Everything is stored on the phone; there is no login and no server.
+A personal finance app for Android that works fully offline. It tracks money across any wallets you set up (banks, e-wallets, cash), along with spending, budgets, loans, investments, tithes and savings goals. Everything is stored on the phone; there is no login and no server.
 
 <p align="center">
   <img src="docs/screenshots/home-light.png" width="250" alt="Home screen in light mode: account cards stacked like a wallet, total balance, guilt-free money and weekly, monthly and yearly totals">
@@ -17,8 +17,11 @@ A personal finance app for Android that works fully offline. It tracks money acr
 
 ## Features
 
-**Accounts and balances**
-- Three accounts, shown as cards stacked like a wallet, with the total in front.
+**Wallets and balances**
+- Add any number of wallets (BPI, Maya, GoTyme, cash…), each with its own name and colour, and reorder them.
+- Choose which wallets show in the stack on Home; the total in front always counts every wallet.
+- Tap a wallet to see its balance, this month's in and out, and every transaction made with it.
+- A wallet can be deleted once it's empty; its past transactions stay in your records.
 - Balances update automatically with every entry. Editing or deleting an entry reverses its effect.
 
 **Entries**
@@ -49,7 +52,7 @@ A personal finance app for Android that works fully offline. It tracks money acr
 
 **Look and feel**
 - Light theme ("Country Garden") and dark theme ("Gothic Noir"). It follows the phone's setting, or you can switch manually.
-- Swipe sideways to move between pages: Home, Records, Investments, Budgets, Goals, Insights.
+- Swipe sideways to move between pages: Home, Wallets, Records, Investments, Budgets, Goals, Insights.
 - A floating + button: tap to add an entry, hold for a transfer, drag it to either side of the screen.
 - Fonts are bundled, so the app looks the same offline.
 
